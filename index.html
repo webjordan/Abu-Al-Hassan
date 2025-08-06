@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة طعام مطعم أبو الحسن</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #c62828;
+            --secondary-color: #f5f5f5;
+            --accent-color: #ff8f00;
+            --text-color: #333;
+            --light-text: #777;
+            --background-color: #fff;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+        
+        .navbar-brand i {
+            margin-left: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            padding: 8px 15px !important;
+            margin: 0 3px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding: 0 15px;
+            word-break: keep-all;
+        }
+        
+        .hero p {
+            font-size: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .menu-section {
+            background: var(--background-color);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            scroll-margin-top: 90px;
+        }
+        
+        .menu-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .menu-title {
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .menu-title i {
+            margin-left: 10px;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .menu-item {
+            background: var(--secondary-color);
+            border-radius: 8px;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .menu-item:hover .item-price {
+            color: white;
+        }
+        
+        .item-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .item-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-right: 15px;
+            white-space: nowrap;
+        }
+        
+        .badge-new {
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-right: 10px;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .social-icons {
+            margin: 15px 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.3rem;
+            margin: 0 8px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .navbar-toggler {
+            border: none;
+            padding: 5px 10px;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 60px;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-section {
+                padding: 20px;
+                scroll-margin-top: 70px;
+            }
+            
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-utensils"></i>
+            أبو الحسن
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#sandwiches">الساندويشات</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#meals">الوجبات</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#sides">الطلبات الجانبية</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero">
+    <div class="container">
+        <h1>قائمة طعام مطعم أبو الحسن</h1>
+        <p>أطباقنا المميزة تصنع بمكونات طازجة وبأيدي خبراء الطهي لتقديم تجربة طعام لا تُنسى</p>
+    </div>
+</div>
+
+<!-- Menu Content -->
+<div class="menu-container">
+
+    <!-- Sandwiches -->
+    <div class="menu-section" id="sandwiches">
+        <div class="menu-title">
+            <i class="fas fa-bread-slice"></i>
+            الساندويشات
+        </div>
+        <div class="menu-items">
+            <!-- Subcategories -->
+            <div class="menu-item" style="font-weight:700; color:#c62828;">فاهيتا:</div>
+            <div class="menu-item"><span class="item-name">فاهيتا فرنسي</span><span class="item-price">1.5 JD</span></div>
+
+            <div class="menu-item" style="font-weight:700; color:#c62828;">فعفوط:</div>
+            <div class="menu-item"><span class="item-name">فعفوط عادي</span><span class="item-price">0.75 JD</span></div>
+            <div class="menu-item"><span class="item-name">فعفوط حمام</span><span class="item-price">1.0 JD</span></div>
+            <div class="menu-item"><span class="item-name">فعفوط فرنسي</span><span class="item-price">1.25 JD</span></div>
+            <div class="menu-item"><span class="item-name">فعفوط كعك</span><span class="item-price">1.5 JD</span></div>
+            <div class="menu-item"><span class="item-name">فعفوط تورتيلا لارج</span><span class="item-price">1.25 JD</span></div>
+            <div class="menu-item"><span class="item-name">فعفوط تورتيلا اكس لارج</span><span class="item-price">1.5 JD</span></div>
+
+            <div class="menu-item" style="font-weight:700; color:#c62828;">كبدة:</div>
+            <div class="menu-item"><span class="item-name">كبدة عادي</span><span class="item-price">0.75 JD</span></div>
+            <div class="menu-item"><span class="item-name">كبدة حمام</span><span class="item-price">1.0 JD</span></div>
+            <div class="menu-item"><span class="item-name">كبدة فرنسي</span><span class="item-price">1.25 JD</span></div>
+            <div class="menu-item"><span class="item-name">كبدة كعك</span><span class="item-price">1.5 JD</span></div>
+            <div class="menu-item"><span class="item-name">كبدة تورتيلا لارج</span><span class="item-price">1.25 JD</span></div>
+            <div class="menu-item"><span class="item-name">كبدة تورتيلا اكس لارج</span><span class="item-price">1.5 JD</span></div>
+
+            <div class="menu-item" style="font-weight:700; color:#c62828;">فلافل:</div>
+            <div class="menu-item"><span class="item-name">فلافل عادي</span><span class="item-price">0.5 JD</span></div>
+            <div class="menu-item"><span class="item-name">فلافل حمام</span><span class="item-price">0.70 JD</span></div>
+            <div class="menu-item"><span class="item-name">فلافل فرنسي</span><span class="item-price">0.85 JD</span></div>
+            <div class="menu-item"><span class="item-name">فلافل كعك</span><span class="item-price">1.0 JD</span></div>
+            <div class="menu-item"><span class="item-name">فلافل تورتيلا لارج</span><span class="item-price">1.0 JD</span></div>
+            <div class="menu-item"><span class="item-name">فلافل تورتيلا اكس لارج</span><span class="item-price">1.25 JD</span></div>
+            <div class="menu-item"><span class="item-name">فلافل ريف</span><span class="item-price">1.0 JD</span></div>
+
+            <div class="menu-item" style="font-weight:700; color:#c62828;">بطاطا:</div>
+            <div class="menu-item"><span class="item-name">بطاطا عادي</span><span class="item-price">0.60 JD</span></div>
+            <div class="menu-item"><span class="item-name">بطاطا حمام</span><span class="item-price">0.80 JD</span></div>
+            <div class="menu-item"><span class="item-name">بطاطا فرنسي</span><span class="item-price">1.0 JD</span></div>
+            <div class="menu-item"><span class="item-name">بطاطا كعك</span><span class="item-price">1.25 JD</span></div>
+            <div class="menu-item"><span class="item-name">بطاطا تورتيلا لارج</span><span class="item-price">1.0 JD</span></div>
+            <div class="menu-item"><span class="item-name">بطاطا تورتيلا اكس لارج</span><span class="item-price">1.25 JD</span></div>
+
+            <div class="menu-item" style="font-weight:700; color:#c62828;">حمص:</div>
+            <div class="menu-item"><span class="item-name">حمص باللحمة عادي</span><span class="item-price">1.0 JD</span></div>
+            <div class="menu-item"><span class="item-name">حمص باللحمة حمام</span><span class="item-price">1.25 JD</span></div>
+            <div class="menu-item"><span class="item-name">حمص باللحمة فرنسي</span><span class="item-price">1.5 JD</span></div>
+            <div class="menu-item"><span class="item-name">حمص باللحمة كعك</span><span class="item-price">2.0 JD</span></div>
+            <div class="menu-item"><span class="item-name">حمص باللحمة تورتيلا لارج</span><span class="item-price">1.75 JD</span></div>
+            <div class="menu-item"><span class="item-name">حمص باللحمة تورتيلا اكس لارج</span><span class="item-price">2.0 JD</span></div>
+
+            <div class="menu-item" style="font-weight:700; color:#c62828;">إضافات:</div>
+            <div class="menu-item"><span class="item-name">إضافة بطاطا</span><span class="item-price">0.10 JD</span></div>
+            <div class="menu-item"><span class="item-name">إضافة جبنة</span><span class="item-price">0.25 JD</span></div>
+        </div>
+    </div>
+
+    <!-- Meals -->
+    <div class="menu-section" id="meals">
+        <div class="menu-title">
+            <i class="fas fa-drumstick-bite"></i>
+            الوجبات
+        </div>
+        <div class="menu-items">
+            <div class="menu-item">
+                <span class="item-name">وجبة فاهيتا فرنسي مع جبنة موزاريلا وكريمة <span class="badge-new">جديد</span></span>
+                <span class="item-price">2.9 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">وجبة هوت دوغ فرنسي</span>
+                <span class="item-price">2.15 JD</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Side Orders -->
+    <div class="menu-section" id="sides">
+        <div class="menu-title">
+            <i class="fas fa-glass-whiskey"></i>
+            الطلبات الجانبية
+        </div>
+        <div class="menu-items">
+            <div class="menu-item">
+                <span class="item-name">ماتركس</span>
+                <span class="item-price">0.0 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">عصير</span>
+                <span class="item-price">0.5 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سان توب</span>
+                <span class="item-price">0.35 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">شاي</span>
+                <span class="item-price">0.35 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">ماء</span>
+                <span class="item-price">0.3 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">شنينة</span>
+                <span class="item-price">0.5 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">علبة حمص / فول</span>
+                <span class="item-price">0.75 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">صحن حمص / فول</span>
+                <span class="item-price">1.0 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">علبة بطاط حجم كبير</span>
+                <span class="item-price">0.75 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">علبة بطاطا مع جبنة</span>
+                <span class="item-price">1.0 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">علبة شطة/تتبيلة</span>
+                <span class="item-price">0.15 JD</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">علبة صوص</span>
+                <span class="item-price">0.2 JD</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-utensils"></i>
+                مطعم أبو الحسن
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fas fa-phone-alt"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2025 مطعم أبو الحسن - جميع الحقوق محفوظة
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
